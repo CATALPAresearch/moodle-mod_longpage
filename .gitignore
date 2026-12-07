@@ -6,6 +6,7 @@ Thumbs.db
 node_modules/
 vendor/
 data/
+docs/
 
 # IDE / Editor
 .idea/
