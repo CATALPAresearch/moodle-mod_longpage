@@ -178,15 +178,15 @@ if (mod_longpage\blocking::tool_policy_accepted() == true) {
         'canModAnnotations' => $canmodannotations,
         'i18nStrings' => $i18nstrings,
         'lang' => $lang,
+        // Hidden/experimental feature, off by default — see the
+        // 'longpage/enableelo' admin setting.
+        'enableElo' => (bool) get_config('longpage', 'enableelo'),
     ];
 
     echo '<div id="longpage-app-container" class="border-top border-bottom" data-moodle-release="' . $CFG->release . '">';
     echo '<div class="row no-gutters vh-50">';
     echo '<div class="spinner-border m-auto " role="status"><span class="sr-only">' . get_string('loading') . '</span></div>';
     echo '</div></div>';
-    echo '<div id="longpage-tmp" style="display:none;" lang="de">';
-    echo $page->content;
-    echo '</div>';
 
     $PAGE->requires->js_call_amd(
         'mod_longpage/app-lazy',

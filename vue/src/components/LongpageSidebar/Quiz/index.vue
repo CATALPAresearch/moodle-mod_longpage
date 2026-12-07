@@ -741,8 +741,13 @@ export default {
     let _this = this;
     const _ = require("lodash");
 
-    // ELO: pre-populate sections index
-    setTimeout(() => { _this.sections_all = _this.getSections(); }, 100);
+    // ELO adaptive assessment: hidden/experimental feature, off by default
+    // (see the 'longpage/enableelo' admin setting). Everything in this
+    // block only matters once that flag is on.
+    if (_this.context.enableElo) {
+      // ELO: pre-populate sections index
+      setTimeout(() => { _this.sections_all = _this.getSections(); }, 100);
+    }
 
     // ELO: observe #question for new iframes with submit buttons
     function findSubmitButtons() {
@@ -785,10 +790,12 @@ export default {
       });
     }
 
-    const observerQuestion = new MutationObserver(findSubmitButtons);
-    const targetNode = document.getElementById('question');
-    if (targetNode) {
-      observerQuestion.observe(targetNode, { childList: true, subtree: true });
+    if (_this.context.enableElo) {
+      const observerQuestion = new MutationObserver(findSubmitButtons);
+      const targetNode = document.getElementById('question');
+      if (targetNode) {
+        observerQuestion.observe(targetNode, { childList: true, subtree: true });
+      }
     }
 
     const observerBody = new MutationObserver(function (mutations) {
@@ -1348,7 +1355,9 @@ export default {
             }
           }
           // ELO: select the best question based on user comprehension score
-          _this.chooseQuestion();
+          if (_this.context.enableElo) {
+            _this.chooseQuestion();
+          }
         } else {
           $("#carousel").hide();
           $("#quiz-spinner").remove();
@@ -1376,16 +1385,18 @@ export default {
         observer.observe($(paragraph)[0]);
 
         // ELO: populate sections_relevant with LIX score for this paragraph
-        var sectionId = $(paragraph).children().first().attr("id");
-        if (typeof _this.sections_all.sections === 'undefined') {
-          _this.sections_all = _this.getSections();
-        }
-        _this.sections_relevant['' + sectionId] = (_this.sections_all.sections || [])
-          .find(function (element) { return element.link === $(paragraph).children().first().attr("id"); });
-        if (_this.sections_relevant['' + sectionId] &&
-            typeof _this.sections_relevant['' + sectionId].LIX === 'undefined') {
-          _this.sections_relevant['' + sectionId].LIX =
-            _this.berechneLIX(_this.sections_relevant['' + sectionId].body || '');
+        if (_this.context.enableElo) {
+          var sectionId = $(paragraph).children().first().attr("id");
+          if (typeof _this.sections_all.sections === 'undefined') {
+            _this.sections_all = _this.getSections();
+          }
+          _this.sections_relevant['' + sectionId] = (_this.sections_all.sections || [])
+            .find(function (element) { return element.link === $(paragraph).children().first().attr("id"); });
+          if (_this.sections_relevant['' + sectionId] &&
+              typeof _this.sections_relevant['' + sectionId].LIX === 'undefined') {
+            _this.sections_relevant['' + sectionId].LIX =
+              _this.berechneLIX(_this.sections_relevant['' + sectionId].body || '');
+          }
         }
       });
 

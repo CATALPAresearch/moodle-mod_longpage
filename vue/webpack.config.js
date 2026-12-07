@@ -61,10 +61,10 @@ module.exports = (env, options) => {
             ],
             //["@babel/preset-es2015"],//
             plugins: [
-              "@babel/plugin-proposal-class-properties",
+              "@babel/plugin-transform-class-properties",
               "@babel/plugin-syntax-dynamic-import",
               "@babel/plugin-transform-modules-amd",
-              "@babel/plugin-proposal-async-generator-functions",
+              "@babel/plugin-transform-async-generator-functions",
               "@babel/plugin-proposal-async-do-expressions",
               "@babel/plugin-proposal-export-default-from",
               //"babel-plugin-transform-remove-strict-mode"/**/

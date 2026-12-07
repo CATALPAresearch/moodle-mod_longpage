@@ -75,6 +75,9 @@ export const init = async (
       showEditQuestionsAI: Boolean(showeditquestionsai),
       tags: Array.isArray(tags) ? tags : [],
       isAdmin: Boolean(isAdmin),
+      // Hidden/experimental feature, off by default — see the
+      // 'longpage/enableelo' admin setting server-side.
+      enableElo: Boolean(initialData && initialData.enableElo),
     });
 
     // Use pre-loaded data if available, otherwise fall back to AJAX
@@ -96,9 +99,6 @@ export const init = async (
       await store.dispatch("loadComponentStrings", lang);
     }
     i18n.global.setLocaleMessage(lang, store.state.strings);
-
-    const tmpElement = document.getElementById("longpage-tmp");
-    content = tmpElement ? tmpElement.innerHTML : "";
 
     const app = createApp(App, { content, scrollTop: Number(scrollTop) });
     app.use(store);

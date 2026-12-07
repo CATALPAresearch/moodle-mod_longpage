@@ -134,4 +134,19 @@ if ($ADMIN->fulltree) {
         '',
         get_string('aiprovidernote', 'longpage')
     ));
+
+    // ELO-based adaptive assessment: experimental, not yet QA'd. Hidden/off
+    // by default; only enable on a test site.
+    $settings->add(new admin_setting_heading(
+        'longpage/eloadaptiveassessment',
+        get_string('eloadaptiveassessment', 'longpage'),
+        get_string('eloadaptiveassessmentexplain', 'longpage')
+    ));
+
+    $settings->add(new admin_setting_configcheckbox(
+        'longpage/enableelo',
+        get_string('enableelo', 'longpage'),
+        get_string('enableelo_desc', 'longpage'),
+        0
+    ));
 }

@@ -91,7 +91,7 @@ import compact from "lodash/compact";
 import without from "lodash/without";
 import Fuse from "fuse.js";
 import { mapResultToHighlightedDoc } from "@/util/fuse";
-import { tagin } from "@/lib/vendor/tagin";
+import tagin from "tagin";
 
 const FUSE_OPTIONS = Object.freeze({
   includeMatches: true,

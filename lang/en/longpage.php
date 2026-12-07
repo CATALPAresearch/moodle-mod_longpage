@@ -32,6 +32,12 @@ $string['enableai'] = 'Enable AI question generation';
 $string['enableai_desc'] = 'Allow teachers to generate reading comprehension questions using AI';
 $string['aipolicynotaccepted'] = 'You must accept the AI usage policy before AI-based question generation can be used.';
 $string['aipolicypagetitle'] = 'AI usage policy';
+
+// ELO-based adaptive assessment settings (experimental, hidden by default).
+$string['eloadaptiveassessment'] = 'ELO adaptive assessment (experimental)';
+$string['eloadaptiveassessmentexplain'] = 'Experimental feature that selects and calibrates reading-comprehension questions using an ELO-rating algorithm. Not yet fully tested — leave disabled on production sites.';
+$string['enableelo'] = 'Enable ELO adaptive assessment';
+$string['enableelo_desc'] = 'Hidden/experimental feature. Keep disabled unless you are testing it deliberately.';
 $string['aipolicyaccepted'] = 'Thank you, the AI usage policy has been accepted.';
 $string['aipolicyalreadyaccepted'] = 'You have already accepted the AI usage policy.';
 $string['aipolicyclosetab'] = 'You can close this tab and try again.';

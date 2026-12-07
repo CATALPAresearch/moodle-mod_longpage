@@ -34,6 +34,12 @@ $string['aiprovidernote'] = 'LLM-Server, Modell und API-Schlüssel werden über 
 $string['aipolicynotaccepted'] = 'Sie müssen die KI-Nutzungsrichtlinie akzeptieren, bevor die KI-gestützte Fragenerstellung genutzt werden kann.';
 $string['aipolicypagetitle'] = 'KI-Nutzungsrichtlinie';
 $string['aipolicyaccepted'] = 'Danke, die KI-Nutzungsrichtlinie wurde akzeptiert.';
+
+// ELO-basierte adaptive Leistungsmessung (experimentell, standardmäßig deaktiviert).
+$string['eloadaptiveassessment'] = 'ELO-adaptive Leistungsmessung (experimentell)';
+$string['eloadaptiveassessmentexplain'] = 'Experimentelles Feature, das Verständnisfragen mittels eines ELO-Bewertungsalgorithmus auswählt und kalibriert. Noch nicht vollständig getestet – auf Produktivsystemen deaktiviert lassen.';
+$string['enableelo'] = 'ELO-adaptive Leistungsmessung aktivieren';
+$string['enableelo_desc'] = 'Verstecktes/experimentelles Feature. Deaktiviert lassen, außer zu gezielten Testzwecken.';
 $string['aipolicyalreadyaccepted'] = 'Sie haben die KI-Nutzungsrichtlinie bereits akzeptiert.';
 $string['aipolicyclosetab'] = 'Sie können diesen Tab schließen und es erneut versuchen.';
 $string['configdisplayoptions'] = 'Select all options that should be available, existing settings are not modified. Hold CTRL key to select multiple fields.';
