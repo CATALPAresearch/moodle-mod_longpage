@@ -8,6 +8,7 @@ vendor/
 data/
 docs/
 
+
 # IDE / Editor
 .idea/
 .vscode/
