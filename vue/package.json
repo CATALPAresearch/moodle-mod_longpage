@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "overrides": {
-    "minimatch": "^10.2.2",
+    "minimatch": "^11.0.8",
     "rimraf": "^6.0.0"
   },
   "sideEffects": [
